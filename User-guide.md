@@ -1,0 +1,80 @@
+# User guide
+
+How to use [Brickwise](https://ycaceres.github.io/brickwise/) day to day. Installation, deployment and the Intervals.icu API key are in the [README](https://github.com/ycaceres/brickwise#readme).
+
+## Navigation
+
+The page has a vertical bar of icons on the left:
+- at the top, **Home** and **Training library**;
+- at the bottom, **Configuration** and **User profile**;
+- between them, contextual buttons: **Run** for treadmill workouts, **Ride** for bike workouts on a smart trainer, and **Debug**.
+
+Run and Ride have the same shape: the chart, a bar with the session buttons, and the controls of their device.
+
+- **Home (house):**
+  - your Intervals.icu account (name, city, weight, sleep, resting HR, HRV);
+  - the runs and rides planned for a day, filtered by sport.
+- **Workout page** (no button): opens when you pick a workout in Home or the library; the sidebar leads back.
+- **Profile (person):** works like a sign-in.
+  - Signed out, you either paste your Intervals.icu API key and press **Sign in**, or enter threshold pace, LTHR and max HR by hand. Without LTHR it is estimated as 91 % of max HR.
+  - Signed in, you see:
+    - your Intervals.icu name, photo and city;
+    - your key data: threshold pace, LTHR, max HR, resting HR and weight;
+    - the running and cycling zone tables;
+    - the threshold tests and the aerobic sessions;
+    - **Refresh** and **Sign out**.
+  - Signing out deletes the key and keeps the data as a manual profile.
+- **Training library (clipboard):** the [library](https://github.com/ycaceres/brickwise/blob/main/data/library.json), with three dropdowns to filter by duration (30, 45 or 60 min), type and level (1–5).
+  - Workouts are in % of threshold pace (or FTP) and zones, so they adapt to the profile. Intervals workouts also use the profile's threshold when their steps are in % or zones.
+  - On the workout page you choose the pace within the zone, the base incline, and whether speed (or watts) is adjusted by HR.
+- **Run (runner):**
+  - a bar with distance, time, HR and α1;
+  - the buttons ▶ start, ⏭ skip step, ■ finish, download (CSV or TCX) and upload to Intervals.icu;
+  - incline and pace with their + and − buttons (0.5 % and 0.5 km/h);
+  - below, a line with the session status and the chart.
+- **Ride (bike):**
+  - the same bar (`<bw-session-bar>`, shared with Run);
+  - power (ERG target ± 5 W) and cadence;
+  - on a free ride, resistance ± 5 % by hand: the line under the cadence then shows the resistance.
+- **Debug (bug):** only shows when the page is opened with `?debug=true`. It has the device state and the communication log.
+
+**Configuration** picks:
+- the color palette: System, Light, Dark, Monochrome, Vivid;
+- the language: System (the browser's), English, Spanish or French.
+
+Both are kept in `localStorage` (`brickwise.theme`, `brickwise.lang`). The palette changes only the app chrome: chart and training zone colors are the same in every palette.
+
+## Running on the treadmill
+
+1. Turn on the treadmill and attach the safety key. On the **Run** tab, press the **Treadmill** pill at the top and choose **Connect treadmill**. A NordicTrack shows up as `I_TL…`, and activation takes ~10 s.
+2. Optional: press the **HRM** pill to connect any standard Bluetooth heart rate monitor. α1 needs a chest strap that sends RR intervals.
+3. Pick the workout in **Home** or the **Training library**. On its page, press ▶ (top right, next to its name) to go to **Run**.
+4. Press **▶ (start)**, then **START on the console**. The workout begins when the belt moves, pauses when it stops for more than 2 s, and resumes when it moves again.
+5. When done, use the **upload to Intervals.icu** icon (needs the API key) or the **download** icon (CSV or TCX). Library workouts are uploaded unpaired.
+
+## Riding on a smart trainer
+
+Bike workouts (Intervals.icu rides and the library's bike types) run on the **Ride** page. Any smart trainer that speaks Bluetooth **FTMS** works: Wahoo KICKR, Elite, Saris, Zwift Hub, recent Tacx… Close Zwift or the trainer's app first: only one app can control it. Tested on a Wahoo KICKR CORE ([#7](https://github.com/ycaceres/brickwise/issues/7)).
+
+1. On **Ride**, press the **Trainer** pill → **Connect smart trainer**. Press the **HRM** pill for a strap.
+2. Pick a bike workout in Home or the library (or none, for a free ride) and press **▶ (start)**.
+3. Start pedaling: the session begins above 20 rpm, and pauses after 2 s below that.
+4. In **ERG** the trainer holds each step's watts. A change is spread over 2.5 s, so a big jump does not stall the legs.
+   - During a workout, **+ / −** shift the step by 5 W.
+   - On a free ride they set the target directly (from 100 W if you are not pedaling yet).
+5. **■** ends the session and releases the trainer. Download or upload as on Run: the TCX is a *Biking* activity with power and cadence on every point.
+
+With **Adjust watts by HR** on the workout page, the watts follow HR: see [HR control and DFA α1](HR-control-and-DFA-alpha1#watts-by-hr-hr-controlled-erg).
+
+On iPhone or iPad, Web Bluetooth needs a browser like Bluefy.
+
+## Simulators
+
+The Treadmill and Trainer pill menus offer simulators, only with `?debug=true`. They test everything without hardware, including a simulated HR (with RR) when no strap is connected. The trainer simulator starts pedaling from its pill menu.
+
+## See also
+- [Session chart](Session-chart)
+- [HR control and DFA α1](HR-control-and-DFA-alpha1)
+- [Threshold test and aerobic metrics](Threshold-test-and-aerobic-metrics)
+- [Workout library format](Workout-library-format)
+- [Troubleshooting](Troubleshooting)
