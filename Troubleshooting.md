@@ -1,7 +1,7 @@
 # Troubleshooting
 
 ## The Debug tab
-Open the page with `?debug=true` (for example https://ycaceres.github.io/brickwise/?debug=true) and go to the **Debug** tab.
+Open the page with `?debug=true` (for example https://training-bricks.github.io/?debug=true) and go to the **Debug** tab.
 
 1. **Look at Devices first.** The treadmill's **belt** and **mode** tell you whether the console is running, paused or missing the key. The equipment info confirms that activation got a response.
 2. **Then open the Communication log,** tick **Show TX/RX packets**, and use **Download log**. The log includes:

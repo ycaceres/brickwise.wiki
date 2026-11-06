@@ -1,6 +1,6 @@
 # Code structure
 
-Static ES modules, no build step and no dependencies. `npm test` runs the hardware-free tests (`node --test`). How to add a device driver: [`src/devices/README.md`](https://github.com/ycaceres/brickwise/blob/main/src/devices/README.md). How to add a language: [`src/i18n/README.md`](https://github.com/ycaceres/brickwise/blob/main/src/i18n/README.md).
+Static ES modules, no build step and no dependencies. `npm test` runs the hardware-free tests (`node --test`). How to add a device driver: [`src/devices/README.md`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/devices/README.md). How to add a language: [`src/i18n/README.md`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/i18n/README.md).
 
 ## Files
 
@@ -66,7 +66,7 @@ Static ES modules, no build step and no dependencies. `npm test` runs the hardwa
 
 ## Stored settings
 
-Everything the app keeps in the browser is listed in [`src/lib/settings.js`](https://github.com/ycaceres/brickwise/blob/main/src/lib/settings.js), and saved with the `brickwise.` prefix. Nothing is sent anywhere, except the API key to Intervals.icu.
+Everything the app keeps in the browser is listed in [`src/lib/settings.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/lib/settings.js), and saved with the `brickwise.` prefix. Nothing is sent anywhere, except the API key to Intervals.icu.
 
 | Setting | What |
 |---|---|

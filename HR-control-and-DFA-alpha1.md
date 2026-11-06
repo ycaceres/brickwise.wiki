@@ -1,11 +1,11 @@
 # HR control and DFA α1
 
 Code:
-- [`src/session/hr-control.js`](https://github.com/ycaceres/brickwise/blob/main/src/session/hr-control.js): the decision;
-- [`src/session/runner.js`](https://github.com/ycaceres/brickwise/blob/main/src/session/runner.js): timing and limits;
-- [`src/physiology/hrv.js`](https://github.com/ycaceres/brickwise/blob/main/src/physiology/hrv.js): α1.
+- [`src/session/hr-control.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/session/hr-control.js): the decision;
+- [`src/session/runner.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/session/runner.js): timing and limits;
+- [`src/physiology/hrv.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/physiology/hrv.js): α1.
 
-The tuning history and the real sessions behind it are in the GitHub project *Adaptative*, starting with [#10](https://github.com/ycaceres/brickwise/issues/10) and [#8](https://github.com/ycaceres/brickwise/issues/8).
+The tuning history and the real sessions behind it are in the GitHub project *Adaptative*, starting with [#10](https://github.com/training-bricks/training-bricks.github.io/issues/10) and [#8](https://github.com/training-bricks/training-bricks.github.io/issues/8).
 
 ## Heart rate variability (DFA α1)
 
@@ -15,7 +15,7 @@ With a chest strap that sends RR intervals (the time between beats), the page co
 - It shows to the right of HR in the bar, and as a **color ribbon under the chart**. Gray means either:
   - computing (~90 beats needed);
   - or a signal with more than 5 % artifacts (missed or double beats; common with a dry strap).
-- **CSV:** it stores `alpha1` and each second's RRs (`rr_ms`, separated by `;`). TCX has no field for RRs, so they do not reach Intervals.icu yet ([#33](https://github.com/ycaceres/brickwise/issues/33) adds them in FIT).
+- **CSV:** it stores `alpha1` and each second's RRs (`rr_ms`, separated by `;`). TCX has no field for RRs, so they do not reach Intervals.icu yet ([#33](https://github.com/training-bricks/training-bricks.github.io/issues/33) adds them in FIT).
 - **The CSV also says what the control did:**
   - `step`;
   - the HR range followed (`hr_lo`, `hr_hi`);

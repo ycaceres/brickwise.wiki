@@ -1,6 +1,6 @@
 # NordicTrack EXP 5i protocol
 
-Everything comes from qdomyos-zwift's `nordictrack_treadmill_exp_5i` profile ([source](https://github.com/cagnulein/qdomyos-zwift/blob/master/src/devices/proformtreadmill/proformtreadmill.cpp)), built from a real capture of an EXP 5i ([issue #2502](https://github.com/cagnulein/qdomyos-zwift/issues/2502)). The message format is in [ianchi/ifit](https://github.com/ianchi/ifit/blob/main/docs/IFIT_PROTOCOL.md). Code: [`src/devices/treadmill/nordictrack-exp5i/`](https://github.com/ycaceres/brickwise/blob/main/src/devices/treadmill/nordictrack-exp5i).
+Everything comes from qdomyos-zwift's `nordictrack_treadmill_exp_5i` profile ([source](https://github.com/cagnulein/qdomyos-zwift/blob/master/src/devices/proformtreadmill/proformtreadmill.cpp)), built from a real capture of an EXP 5i ([issue #2502](https://github.com/cagnulein/qdomyos-zwift/issues/2502)). The message format is in [ianchi/ifit](https://github.com/ianchi/ifit/blob/main/docs/IFIT_PROTOCOL.md). Code: [`src/devices/treadmill/nordictrack-exp5i/`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/devices/treadmill/nordictrack-exp5i).
 
 - **Activation:** 25 packets. They include command `0x90` with a 36-byte code; without it, the treadmill ignores commands.
 - **Polling:** a 6-packet cycle every 200 ms. Speed and incline are only sent on step 2.

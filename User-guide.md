@@ -1,6 +1,6 @@
 # User guide
 
-How to use [Brickwise](https://ycaceres.github.io/brickwise/) day to day. Installation, deployment and the Intervals.icu API key are in the [README](https://github.com/ycaceres/brickwise#readme).
+How to use [Brickwise](https://training-bricks.github.io/) day to day. Installation, deployment and the Intervals.icu API key are in the [README](https://github.com/training-bricks/training-bricks.github.io#readme).
 
 ## Navigation
 
@@ -24,7 +24,7 @@ Run and Ride have the same shape: the chart, a bar with the session buttons, and
     - the threshold tests and the aerobic sessions;
     - **Refresh** and **Sign out**.
   - Signing out deletes the key and keeps the data as a manual profile.
-- **Training library (clipboard):** the [library](https://github.com/ycaceres/brickwise/blob/main/data/library.json), with three dropdowns to filter by duration (30, 45 or 60 min), type and level (1–5).
+- **Training library (clipboard):** the [library](https://github.com/training-bricks/training-bricks.github.io/blob/main/data/library.json), with three dropdowns to filter by duration (30, 45 or 60 min), type and level (1–5).
   - Workouts are in % of threshold pace (or FTP) and zones, so they adapt to the profile. Intervals workouts also use the profile's threshold when their steps are in % or zones.
   - On the workout page you choose the pace within the zone, the base incline, and whether speed (or watts) is adjusted by HR.
 - **Run (runner):**
@@ -54,7 +54,7 @@ Both are kept in `localStorage` (`brickwise.theme`, `brickwise.lang`). The palet
 
 ## Riding on a smart trainer
 
-Bike workouts (Intervals.icu rides and the library's bike types) run on the **Ride** page. Any smart trainer that speaks Bluetooth **FTMS** works: Wahoo KICKR, Elite, Saris, Zwift Hub, recent Tacx… Close Zwift or the trainer's app first: only one app can control it. Tested on a Wahoo KICKR CORE ([#7](https://github.com/ycaceres/brickwise/issues/7)).
+Bike workouts (Intervals.icu rides and the library's bike types) run on the **Ride** page. Any smart trainer that speaks Bluetooth **FTMS** works: Wahoo KICKR, Elite, Saris, Zwift Hub, recent Tacx… Close Zwift or the trainer's app first: only one app can control it. Tested on a Wahoo KICKR CORE ([#7](https://github.com/training-bricks/training-bricks.github.io/issues/7)).
 
 1. On **Ride**, press the **Trainer** pill → **Connect smart trainer**. Press the **HRM** pill for a strap.
 2. Pick a bike workout in Home or the library (or none, for a free ride) and press **▶ (start)**.

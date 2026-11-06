@@ -1,6 +1,6 @@
 # Workout library format
 
-To add or tweak workouts, edit only [`data/library.json`](https://github.com/ycaceres/brickwise/blob/main/data/library.json); the page reads it on load. The library has two parts:
+To add or tweak workouts, edit only [`data/library.json`](https://github.com/training-bricks/training-bricks.github.io/blob/main/data/library.json); the page reads it on load. The library has two parts:
 - each **type** generates one workout per duration in `durations` and per level in `levels`;
 - the **featured** workouts (`featured`) are fixed, written step by step.
 

@@ -22,10 +22,10 @@
 | Area | Features |
 |---|---|
 | Platform | Static PWA, no build step, no server. Web Bluetooth (Chrome, Edge; Bluefy on iOS). Installable and offline. en/es/fr, light/dark themes. |
-| Devices | NordicTrack EXP 5i (proprietary protocol), generic FTMS treadmill (https://github.com/ycaceres/brickwise/issues/26), generic FTMS smart trainer (https://github.com/ycaceres/brickwise/issues/7, tested on a Wahoo KICKR CORE). HR strap with RR intervals. Simulated treadmill and trainer (`?debug=true`). |
+| Devices | NordicTrack EXP 5i (proprietary protocol), generic FTMS treadmill (https://github.com/training-bricks/training-bricks.github.io/issues/26), generic FTMS smart trainer (https://github.com/training-bricks/training-bricks.github.io/issues/7, tested on a Wahoo KICKR CORE). HR strap with RR intervals. Simulated treadmill and trainer (`?debug=true`). |
 | Workouts | Intervals.icu calendar (today's planned workouts). Built-in library: 214 run and ride recipes in 3 durations × 5 levels, plus featured workouts. Free sessions. |
-| Control | Pace or ERG targets per step, ramps, ±0.5 km/h or ±5 W per step. **HR control** of the treadmill speed and the trainer watts (https://github.com/ycaceres/brickwise/issues/8, https://github.com/ycaceres/brickwise/issues/10): projection, deadbands, spacing, rise caps. **DFA α1 guard** (no rises under 0.75, drops). Cool-down from the last speed or watts. Gentle stop of the belt. Auto-pause and resume (belt stopped, or 2 s without pedaling). |
-| Physiology | Live DFA α1 with artifact filtering. α1 ramp test on the treadmill (VT1 / VT2). Aerobic metrics after steady Z1–Z2 sessions (https://github.com/ycaceres/brickwise/issues/4): Pa:HR (runs) and Pw:HR (rides) decoupling, VT1 by α1, with a trend per sport. |
+| Control | Pace or ERG targets per step, ramps, ±0.5 km/h or ±5 W per step. **HR control** of the treadmill speed and the trainer watts (https://github.com/training-bricks/training-bricks.github.io/issues/8, https://github.com/training-bricks/training-bricks.github.io/issues/10): projection, deadbands, spacing, rise caps. **DFA α1 guard** (no rises under 0.75, drops). Cool-down from the last speed or watts. Gentle stop of the belt. Auto-pause and resume (belt stopped, or 2 s without pedaling). |
+| Physiology | Live DFA α1 with artifact filtering. α1 ramp test on the treadmill (VT1 / VT2). Aerobic metrics after steady Z1–Z2 sessions (https://github.com/training-bricks/training-bricks.github.io/issues/4): Pa:HR (runs) and Pw:HR (rides) decoupling, VT1 by α1, with a trend per sport. |
 | Output | Live chart with zones, plan blocks, HR and α1 ribbon. Second-by-second CSV with the reasons for every control change. TCX (Running / Biking with watts and cadence). Upload to Intervals.icu. |
 
 ## 2. The landscape
@@ -77,7 +77,7 @@
 2. **Intervals.icu HR-target steps on a treadmill start at a sensible speed**, estimated from the zones. Users of other apps report a fixed 1 mph start.
 3. **Aerobic metrics per session** (Pa:HR / Pw:HR, VT1 by α1, trend per sport), computed live from the machine. Elsewhere this is post-hoc, in Intervals.icu or AI Endurance.
 4. **No install, no account, no server.** It is free and open, like Auuki, but it is the only one of these with treadmills.
-5. **Treadmill and trainer in one app**, which makes the *brick* (bike then run) indoors possible ([#42](https://github.com/ycaceres/brickwise/issues/42)).
+5. **Treadmill and trainer in one app**, which makes the *brick* (bike then run) indoors possible ([#42](https://github.com/training-bricks/training-bricks.github.io/issues/42)).
 
 ## 5. Improvements
 
@@ -85,48 +85,48 @@
 
 | # | Issue | What | Why (evidence) |
 |---|---|---|---|
-| 1 | [#33](https://github.com/ycaceres/brickwise/issues/33) | **FIT export:** one lap per step, RR intervals (`hrv` messages), indoor or virtual sub-sport | Fixes the "Cycling" instead of "VirtualRide" import (https://github.com/ycaceres/brickwise/issues/7). Intervals pairs the intervals with the plan and computes its own HRV / α1. Native format of Garmin, Strava and TrainingPeaks; what SYSTM, TrainerRoad, Zwift and QZ upload. |
-| 2 | [#34](https://github.com/ycaceres/brickwise/issues/34) | **RPE and Feel at the end**, sent to the Intervals.icu activity | The basis of TrainerRoad's Adaptive Training and of Intervals' load and wellness views. Cheap. |
-| 3 | [#35](https://github.com/ycaceres/brickwise/issues/35) | **Session summary in the activity description** | Pa:HR, VT1, HR control actions, pauses. Open item of https://github.com/ycaceres/brickwise/issues/4. |
-| 4 | [#36](https://github.com/ycaceres/brickwise/issues/36) | **Recover the session after a reload or a closed tab** (IndexedDB) | A web app cannot record in the background (RideWatts' native strength). Today a reload loses the session. |
-| 5 | [#37](https://github.com/ycaceres/brickwise/issues/37) | **Automatic reconnection** of the trainer, treadmill and strap mid-session | Drops are among the most common complaints in every forum. |
-| 6 | [#38](https://github.com/ycaceres/brickwise/issues/38) | **Voice cues** (next step, countdown, HR control changes) in en/es/fr | Common in other apps; today only beeps. Safer on a treadmill. |
-| 7 | [#39](https://github.com/ycaceres/brickwise/issues/39) | **Global intensity scaling** (90–110 %) | TrainerRoad and Zwift. Today ± applies to one step only. |
-| 8 | [#40](https://github.com/ycaceres/brickwise/issues/40) | **α1 threshold test on the bike** (second half of https://github.com/ycaceres/brickwise/issues/8) | Real rides on 2026-11-01 showed VT1 ≈ 120 bpm on the bike, against Z2 at 130. |
-| 9 | [#41](https://github.com/ycaceres/brickwise/issues/41) | **Warn when the HR zones disagree with the VT1 by α1** | Uses data Brickwise already has. Prevents HR-controlled Z2 from drifting into Z3. |
+| 1 | [#33](https://github.com/training-bricks/training-bricks.github.io/issues/33) | **FIT export:** one lap per step, RR intervals (`hrv` messages), indoor or virtual sub-sport | Fixes the "Cycling" instead of "VirtualRide" import (https://github.com/training-bricks/training-bricks.github.io/issues/7). Intervals pairs the intervals with the plan and computes its own HRV / α1. Native format of Garmin, Strava and TrainingPeaks; what SYSTM, TrainerRoad, Zwift and QZ upload. |
+| 2 | [#34](https://github.com/training-bricks/training-bricks.github.io/issues/34) | **RPE and Feel at the end**, sent to the Intervals.icu activity | The basis of TrainerRoad's Adaptive Training and of Intervals' load and wellness views. Cheap. |
+| 3 | [#35](https://github.com/training-bricks/training-bricks.github.io/issues/35) | **Session summary in the activity description** | Pa:HR, VT1, HR control actions, pauses. Open item of https://github.com/training-bricks/training-bricks.github.io/issues/4. |
+| 4 | [#36](https://github.com/training-bricks/training-bricks.github.io/issues/36) | **Recover the session after a reload or a closed tab** (IndexedDB) | A web app cannot record in the background (RideWatts' native strength). Today a reload loses the session. |
+| 5 | [#37](https://github.com/training-bricks/training-bricks.github.io/issues/37) | **Automatic reconnection** of the trainer, treadmill and strap mid-session | Drops are among the most common complaints in every forum. |
+| 6 | [#38](https://github.com/training-bricks/training-bricks.github.io/issues/38) | **Voice cues** (next step, countdown, HR control changes) in en/es/fr | Common in other apps; today only beeps. Safer on a treadmill. |
+| 7 | [#39](https://github.com/training-bricks/training-bricks.github.io/issues/39) | **Global intensity scaling** (90–110 %) | TrainerRoad and Zwift. Today ± applies to one step only. |
+| 8 | [#40](https://github.com/training-bricks/training-bricks.github.io/issues/40) | **α1 threshold test on the bike** (second half of https://github.com/training-bricks/training-bricks.github.io/issues/8) | Real rides on 2026-11-01 showed VT1 ≈ 120 bpm on the bike, against Z2 at 130. |
+| 9 | [#41](https://github.com/training-bricks/training-bricks.github.io/issues/41) | **Warn when the HR zones disagree with the VT1 by α1** | Uses data Brickwise already has. Prevents HR-controlled Z2 from drifting into Z3. |
 
 ### Medium priority
 
 | # | Issue | What | Why (evidence) |
 |---|---|---|---|
-| 10 | [#42](https://github.com/ycaceres/brickwise/issues/42) | **Brick sessions:** trainer then treadmill in one session, with a T2 timer | The app's name. No competitor found does it indoors. |
-| 11 | [#43](https://github.com/ycaceres/brickwise/issues/43) | **Treadmill speed calibration with a footpod**, per treadmill | The number one complaint in Zwift running. It affects pace, distance, HR control and Pa:HR. |
-| 12 | [#44](https://github.com/ycaceres/brickwise/issues/44) | **Running power (Stryd) and treadmill control by power** | Fixes https://github.com/ycaceres/brickwise/issues/31. Power reacts faster than HR. |
-| 13 | [#45](https://github.com/ycaceres/brickwise/issues/45) | **Mixed control modes** (ERG / resistance / slope / HR) and **cadence targets** | TrainerDay's mixed-mode workouts. Intervals' cadence targets are ignored today. |
-| 14 | [#46](https://github.com/ycaceres/brickwise/issues/46) | **ERG soft resume** (release on low cadence, ramp back) | The most repeated ERG complaint. Deferred by the owner on 2026-11-01; low priority. |
-| 15 | [#47](https://github.com/ycaceres/brickwise/issues/47) | **Weekly calendar and completed workouts** | BreakAway and RideWatts. Today only the day is shown. |
-| 16 | [#48](https://github.com/ycaceres/brickwise/issues/48) | **Morning wellness** (HRV, resting HR) suggests an easier session | Wellness is already downloaded and unused. |
-| 17 | [#49](https://github.com/ycaceres/brickwise/issues/49) | **α1 quality** in the exports and on the VT1 estimates | The ~5 % artifact limit (FatMaxxer and the α1 literature). Noisy sessions should not weigh in the trend. |
-| 18 | [#50](https://github.com/ycaceres/brickwise/issues/50) | **Safety:** a max HR cap for every session, and explicit behavior when HR is lost | Today the max HR stop only applies to test steps, and losing HR silently freezes HR control. iFit and QZ drive machines from HR too. |
-| 19 | [#51](https://github.com/ycaceres/brickwise/issues/51) | **Big-screen mode and keyboard shortcuts** | The screen is 1–2 m away on a treadmill or trainer. Zwift and TrainerRoad have shortcuts. |
+| 10 | [#42](https://github.com/training-bricks/training-bricks.github.io/issues/42) | **Brick sessions:** trainer then treadmill in one session, with a T2 timer | The app's name. No competitor found does it indoors. |
+| 11 | [#43](https://github.com/training-bricks/training-bricks.github.io/issues/43) | **Treadmill speed calibration with a footpod**, per treadmill | The number one complaint in Zwift running. It affects pace, distance, HR control and Pa:HR. |
+| 12 | [#44](https://github.com/training-bricks/training-bricks.github.io/issues/44) | **Running power (Stryd) and treadmill control by power** | Fixes https://github.com/training-bricks/training-bricks.github.io/issues/31. Power reacts faster than HR. |
+| 13 | [#45](https://github.com/training-bricks/training-bricks.github.io/issues/45) | **Mixed control modes** (ERG / resistance / slope / HR) and **cadence targets** | TrainerDay's mixed-mode workouts. Intervals' cadence targets are ignored today. |
+| 14 | [#46](https://github.com/training-bricks/training-bricks.github.io/issues/46) | **ERG soft resume** (release on low cadence, ramp back) | The most repeated ERG complaint. Deferred by the owner on 2026-11-01; low priority. |
+| 15 | [#47](https://github.com/training-bricks/training-bricks.github.io/issues/47) | **Weekly calendar and completed workouts** | BreakAway and RideWatts. Today only the day is shown. |
+| 16 | [#48](https://github.com/training-bricks/training-bricks.github.io/issues/48) | **Morning wellness** (HRV, resting HR) suggests an easier session | Wellness is already downloaded and unused. |
+| 17 | [#49](https://github.com/training-bricks/training-bricks.github.io/issues/49) | **α1 quality** in the exports and on the VT1 estimates | The ~5 % artifact limit (FatMaxxer and the α1 literature). Noisy sessions should not weigh in the trend. |
+| 18 | [#50](https://github.com/training-bricks/training-bricks.github.io/issues/50) | **Safety:** a max HR cap for every session, and explicit behavior when HR is lost | Today the max HR stop only applies to test steps, and losing HR silently freezes HR control. iFit and QZ drive machines from HR too. |
+| 19 | [#51](https://github.com/training-bricks/training-bricks.github.io/issues/51) | **Big-screen mode and keyboard shortcuts** | The screen is 1–2 m away on a treadmill or trainer. Zwift and TrainerRoad have shortcuts. |
 
 ### Low priority or large (no issue yet)
 
 | # | What | Note |
 |---|---|---|
-| 20 | Grade simulation from GPX, Power Match, FE-C | Already https://github.com/ycaceres/brickwise/issues/5 and https://github.com/ycaceres/brickwise/issues/9. Needs hardware. |
+| 20 | Grade simulation from GPX, Power Match, FE-C | Already https://github.com/training-bricks/training-bricks.github.io/issues/5 and https://github.com/training-bricks/training-bricks.github.io/issues/9. Needs hardware. |
 | 21 | Workout builder and push to the Intervals.icu calendar | Intervals' own builder is good. Little gain. |
 | 22 | Records and weekly summary (best 20 min power, best paces) | Motivation without social features. |
 | 23 | iOS without Bluefy | iOS browsers have no Web Bluetooth. Needs a native wrapper (e.g. Capacitor), as Auuki went native. |
-| 24 | Rebroadcast the machine to a Garmin watch or to Zwift (like QZ) | **Not possible from a browser:** Web Bluetooth cannot advertise. The FIT export ([#33](https://github.com/ycaceres/brickwise/issues/33)) covers the need to have the activity on Garmin. |
+| 24 | Rebroadcast the machine to a Garmin watch or to Zwift (like QZ) | **Not possible from a browser:** Web Bluetooth cannot advertise. The FIT export ([#33](https://github.com/training-bricks/training-bricks.github.io/issues/33)) covers the need to have the activity on Garmin. |
 | 25 | Direct upload to Strava | Needs a server to keep the OAuth client secret, which a static app cannot have. Intervals.icu cannot forward to Strava (Strava API terms). Manual FIT upload meanwhile. |
 | 26 | Automated end-to-end tests with Chrome's Bluetooth emulation, or a real-Bluetooth fake treadmill | Protects what was verified on hardware. |
 
 ## 6. Suggested order
-1. **[#33](https://github.com/ycaceres/brickwise/issues/33), [#34](https://github.com/ycaceres/brickwise/issues/34), [#35](https://github.com/ycaceres/brickwise/issues/35):** better data in Intervals.icu for every session. Closes open items of https://github.com/ycaceres/brickwise/issues/4 and https://github.com/ycaceres/brickwise/issues/7.
-2. **[#36](https://github.com/ycaceres/brickwise/issues/36), [#37](https://github.com/ycaceres/brickwise/issues/37), [#38](https://github.com/ycaceres/brickwise/issues/38):** a real session is not lost, and does not need the screen.
-3. **[#40](https://github.com/ycaceres/brickwise/issues/40), [#41](https://github.com/ycaceres/brickwise/issues/41):** strengthen what only Brickwise does (α1).
-4. **[#42](https://github.com/ycaceres/brickwise/issues/42) (brick sessions):** the largest product differentiator.
+1. **[#33](https://github.com/training-bricks/training-bricks.github.io/issues/33), [#34](https://github.com/training-bricks/training-bricks.github.io/issues/34), [#35](https://github.com/training-bricks/training-bricks.github.io/issues/35):** better data in Intervals.icu for every session. Closes open items of https://github.com/training-bricks/training-bricks.github.io/issues/4 and https://github.com/training-bricks/training-bricks.github.io/issues/7.
+2. **[#36](https://github.com/training-bricks/training-bricks.github.io/issues/36), [#37](https://github.com/training-bricks/training-bricks.github.io/issues/37), [#38](https://github.com/training-bricks/training-bricks.github.io/issues/38):** a real session is not lost, and does not need the screen.
+3. **[#40](https://github.com/training-bricks/training-bricks.github.io/issues/40), [#41](https://github.com/training-bricks/training-bricks.github.io/issues/41):** strengthen what only Brickwise does (α1).
+4. **[#42](https://github.com/training-bricks/training-bricks.github.io/issues/42) (brick sessions):** the largest product differentiator.
 
 ## 7. Sources
 

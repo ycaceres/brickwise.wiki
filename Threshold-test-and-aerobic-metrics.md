@@ -2,14 +2,14 @@
 
 ## Threshold test (α1)
 
-The featured **Threshold test (α1)** finds your aerobic (VT1) and anaerobic (VT2) thresholds from DFA α1, without going to exhaustion. It needs a chest strap that sends RR intervals. It runs on the treadmill; a bike version is [#40](https://github.com/ycaceres/brickwise/issues/40).
+The featured **Threshold test (α1)** finds your aerobic (VT1) and anaerobic (VT2) thresholds from DFA α1, without going to exhaustion. It needs a chest strap that sends RR intervals. It runs on the treadmill; a bike version is [#40](https://github.com/training-bricks/training-bricks.github.io/issues/40).
 
 1. An 8′ warm-up jog.
 2. **Ramp:** an easy jog at 75 % of threshold pace while the incline rises 1 % per minute up to 10 %. Then the speed rises by 3 % of threshold every minute. A ramp by incline is gentler than one by speed, and its steps are finer.
 3. The ramp **ends by itself** once α1 stays below 0.45 for 20 s (just past VT2), or when HR gets within 2 bpm of max HR. You can also end it with ■. The log notes when α1 crosses 0.75 and 0.5.
 4. A 5′ cooldown.
 
-**Analysis** ([`src/physiology/thresholds.js`](https://github.com/ycaceres/brickwise/blob/main/src/physiology/thresholds.js), after Rogers et al., 2021):
+**Analysis** ([`src/physiology/thresholds.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/physiology/thresholds.js), after Rogers et al., 2021):
 - Every α1 is paired with the mean HR and the mean flat-equivalent speed of its own 2-minute window.
 - A straight line α1 = f(HR) is fitted over the α1 values between 0.3 and 1.1.
 - **VT1** is where the line crosses 0.75, and **VT2** where it crosses 0.5. VT2 HR is close to LTHR.
@@ -21,9 +21,9 @@ Results are kept in **Profile › Threshold tests**: the last 20, in this browse
 - With Intervals.icu connected, also update its running settings, or **Refresh** brings its values back.
 - Repeat the test every 4–6 weeks, rested and at the same time of day, to compare.
 
-## Aerobic runs and rides: decoupling and VT1 ([#4](https://github.com/ycaceres/brickwise/issues/4))
+## Aerobic runs and rides: decoupling and VT1 ([#4](https://github.com/training-bricks/training-bricks.github.io/issues/4))
 
-At the end of a **steady aerobic session**, the note and **Profile → Aerobic sessions** show the results ([`src/physiology/aerobic.js`](https://github.com/ycaceres/brickwise/blob/main/src/physiology/aerobic.js)). A session counts when:
+At the end of a **steady aerobic session**, the note and **Profile → Aerobic sessions** show the results ([`src/physiology/aerobic.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/physiology/aerobic.js)). A session counts when:
 - every step that is not the warm-up or the cool-down is in Z1–Z2, and none is a test (a free session counts too);
 - it has at least 20 min of steady part.
 
@@ -40,6 +40,6 @@ The metrics:
   - It needs at least 5 bands over 15 bpm, and r² ≥ 0.6. Otherwise only the median α1 at the session's HR is shown.
 - **It is an estimate, not a test:** α1 also falls with time and fatigue, and varies from day to day.
   - Profile shows the **trend**: the median VT1 of the last 5 sessions that have one, **per sport**. HR at VT1 is lower on the bike than running (2026-11-01: α1 under 0.75 from ≈ 120 bpm on the bike).
-  - If the trend drifts away from your zones, repeat the threshold test or review the zones ([#41](https://github.com/ycaceres/brickwise/issues/41)).
+  - If the trend drifts away from your zones, repeat the threshold test or review the zones ([#41](https://github.com/training-bricks/training-bricks.github.io/issues/41)).
 
 The last 50 runs and rides are kept in the `runs` setting.

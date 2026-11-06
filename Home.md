@@ -1,6 +1,6 @@
 # Brickwise wiki
 
-[Brickwise](https://ycaceres.github.io/brickwise/) is a web app (PWA, Web Bluetooth) that runs treadmill and smart-trainer workouts from Intervals.icu. Speed or watts can be steered by heart rate and DFA α1. Installation and a quick start are in the [README](https://github.com/ycaceres/brickwise#readme).
+[Brickwise](https://training-bricks.github.io/) is a web app (PWA, Web Bluetooth) that runs treadmill and smart-trainer workouts from Intervals.icu. Speed or watts can be steered by heart rate and DFA α1. Installation and a quick start are in the [README](https://github.com/training-bricks/training-bricks.github.io#readme).
 
 ## Using Brickwise
 - [User guide](User-guide): the pages, running on the treadmill, riding on a smart trainer, simulators.

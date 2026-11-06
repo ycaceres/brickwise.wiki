@@ -1,6 +1,6 @@
 # Session chart
 
-A single area in the style of [Auuki](https://github.com/dvmarinoff/Auuki), on the workout page, Run and Ride ([`src/ui/session-chart.js`](https://github.com/ycaceres/brickwise/blob/main/src/ui/session-chart.js), [`src/ui/chart-axes.js`](https://github.com/ycaceres/brickwise/blob/main/src/ui/chart-axes.js), SVG with no libraries). The **?** button explains the colors.
+A single area in the style of [Auuki](https://github.com/dvmarinoff/Auuki), on the workout page, Run and Ride ([`src/ui/session-chart.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/ui/session-chart.js), [`src/ui/chart-axes.js`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/ui/chart-axes.js), SVG with no libraries). The **?** button explains the colors.
 
 - **In the background, the whole workout:** one block per step.
   - Width is the duration, height the target speed (or watts), color the zone.
