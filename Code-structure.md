@@ -1,6 +1,6 @@
 # Code structure
 
-Static ES modules, no build step and no dependencies. `npm test` runs the hardware-free tests (`node --test`). How to add a device driver: [`src/devices/README.md`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/devices/README.md). How to add a language: [`src/i18n/README.md`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/i18n/README.md).
+Static ES modules, no build step and no dependencies. `npm test` runs the hardware-free tests (`node --test`). Branches start from `main` and go by pull request to `release`; `main` takes pull requests from `release` only. How to add a device driver: [`src/devices/README.md`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/devices/README.md). How to add a language: [`src/i18n/README.md`](https://github.com/training-bricks/training-bricks.github.io/blob/main/src/i18n/README.md).
 
 ## Files
 
@@ -27,6 +27,10 @@ Static ES modules, no build step and no dependencies. `npm test` runs the hardwa
 | `src/ui/ride.js` | Ride tab: power, cadence, ERG ± 5 W and resistance on a free ride, the trainer's notes |
 | `src/ui/session-screen.js` | What Run and Ride share: the plan on the session's time line, the chart update, the `<bw-session-bar>` values (distance, time, HR, α1) and buttons, export (CSV, TCX) and upload |
 | `src/ui/debug.js` | Debug tab: communication log and device state |
+| `src/ui/version.js`, `version.js` | Configuration's Version card. `version.js` says `dev`; the deploy workflow writes the commit and time into the published copy |
+| `src/ui/voice.js` | Voice cues: says the session's cues with the voice settings, and the voice part of Configuration |
+| `src/ui/recovery.js` | The card that offers to continue or end a session left by a reload or a closed tab |
+| `src/ui/zone-check.js` | The cards on Home and in Profile that warn when the HR zones disagree with VT1 |
 | `src/ui/session-chart.js` | Chart of the actual data over the workout by zones (SVG, no libraries) |
 | `src/ui/chart-axes.js` | The chart's left axis, one object per kind (pace for runs, power for bike workouts): zones, domain, block heights, ticks, unit, current zone, tooltip |
 | `src/session/runner.js` | Runs the session: steps, device commands, samples, HR and α1 adjustments, threshold test, aerobic metrics. No DOM or UI imports: it reports through events (`change`, `tick`, `log`, `note`, `beep`, `active`, `test`, `run`), and `tick(now)` takes the clock, so it runs in Node tests |
@@ -36,6 +40,13 @@ Static ES modules, no build step and no dependencies. `npm test` runs the hardwa
 | `src/session/test-history.js` | Threshold test history (newest first, 20 kept) and how a result reads |
 | `src/session/run-history.js` | Aerobic run and ride history (newest first, 50 kept) and how an entry reads |
 | `src/session/wake-lock.js` | Keeps the screen on during a session |
+| `src/session/recovery.js` | Saves the session as it goes (IndexedDB), so a reload or a closed tab does not lose it |
+| `src/session/closing.js` | Notes how far the belt's pause got when the page closed, and logs it on the next visit (#61) |
+| `src/session/feedback.js` | RPE and Feel at the end of a session, sent to the activity after the upload |
+| `src/session/summary.js` | The session summary for the activity description, in the interface language |
+| `src/session/voice-cues.js` | What each voice cue says, from the runner's `cue` events, and which setting it belongs to |
+| `src/session/zone-check.js` | Whether the HR zones agree with the VT1 estimated by α1 |
+| `src/devices/reconnect.js` | Reconnection after a drop: retries with backoff while the session needs the device, and asks for a tap after 30 s |
 | `src/devices/registry.js`, `src/devices/types.js` | Every device driver by kind (treadmill, trainer, HR…) and the contract they follow |
 | `src/devices/ble/` | Shared Web Bluetooth helpers: GATT connect with a timeout, notifications, write queue with retries |
 | `src/devices/ftms/` | What FTMS treadmills and trainers share: features, Control Point, Machine Status, and the connection (`openFtms`) |
@@ -48,6 +59,7 @@ Static ES modules, no build step and no dependencies. `npm test` runs the hardwa
 | `src/physiology/zones.js` | Profile, HR and pace zones, cycling power and HR zones, the HR range of each step, resolution of relative paces |
 | `src/physiology/hrv.js` | RR intervals: artifact cleanup and DFA α1 |
 | `src/physiology/thresholds.js` | VT1 and VT2 from the threshold test (α1 vs HR fit, flat-equivalent speed) |
+| `src/physiology/ride-speed.js` | A ride's virtual speed: what the watts would hold on a flat road for the athlete's weight |
 | `src/physiology/aerobic.js` | Steady aerobic runs and rides: Pa:HR / Pw:HR decoupling, HR at VT1 from α1 and its trend per sport |
 | `src/workouts/steps.js` | Turns the Intervals.icu `workout_doc` into steps (the shared walk: repeats, labels, durations, incline). Targets are the plan as written; the session clamps what it sends to the device |
 | `src/workouts/run.js`, `src/workouts/ride.js` | Step targets per sport: speed and HR caps or targets for running, watts, power zones and HR for cycling |
@@ -55,13 +67,20 @@ Static ES modules, no build step and no dependencies. `npm test` runs the hardwa
 | `src/workouts/info.js` | A workout's approximate length, and whether HR can steer it |
 | `src/workouts/library.js` | Turns `data/library.json` into workouts for every duration and level |
 | `data/library.json` | The workout library (data, edited by hand). See [Workout library format](Workout-library-format) |
+| `src/export/fit.js` | Builds the FIT activity with no dependencies: one lap per step, RR intervals, indoor sub-sport, calories on rides. It is what goes to Intervals.icu |
 | `src/export/tcx.js`, `src/export/csv.js` | Build the session TCX and CSV |
+| `src/export/altitude.js` | Altitude climbed at each sample (distance × incline), shared by FIT and TCX |
 | `src/services/intervals.js` | Intervals.icu API calls from the browser: workouts, zones, wellness and activity upload, with the API key stored in the browser |
 | `src/lib/timer.js` | Timers in a Web Worker, which keep running with the tab in the background |
 | `src/lib/settings.js`, `src/lib/storage.js` | Every stored setting in one list (see below), and the raw `localStorage` access behind it |
 | `src/lib/events.js` | Tiny event emitter used by the app state and the session |
 | `src/lib/dom.js`, `src/lib/sound.js` | DOM helpers and beeps |
+| `src/lib/speech.js` | Says short sentences one at a time with `speechSynthesis`, dropping any that waited too long |
+| `src/lib/idb.js` | A minimal key-value store on IndexedDB, for the saved session |
+| `src/lib/log-buffer.js` | Caps the Debug log: when it is full, old Bluetooth traffic goes first |
 | `tools/serve.py` | Static server for local development (not deployed) |
+| `.github/workflows/` | `test.yml` runs the tests on every pull request; `deploy.yml` tests and publishes to GitHub Pages on every push to `main`; `from-release.yml` lets `main` take pull requests from `release` only |
+| `.github/dependabot.yml` | Monthly updates of the workflows' actions, as pull requests to `release` |
 | `tests/` | Hardware-free tests by area (`*.test.mjs`, shared data in `fixtures.mjs`, session harness in `tests/session/`) |
 
 ## Stored settings
@@ -70,6 +89,8 @@ Everything the app keeps in the browser is listed in [`src/lib/settings.js`](htt
 
 | Setting | What |
 |---|---|
+| `closing` | How far the belt's pause got when the page last closed |
+| `uploadSummary`, `voice`, `zoneCheck` | Session summary on or off, voice cue settings, zone warnings dismissed per sport |
 | `profile`, `athlete`, `wellness`, `tests`, `runs` | Threshold pace / LTHR / max HR and cycling settings, the Intervals.icu account, the latest wellness, the threshold test history, the aerobic run and ride history |
 | `tab`, `workout`, `libFilter`, `homeSport`, `lastDevice` | Last tab, last library workout, library filters, Home sport filter, last device |
 | `theme`, `lang` | Color palette and language |

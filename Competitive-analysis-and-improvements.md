@@ -81,6 +81,8 @@
 
 ## 5. Improvements
 
+> **Status, 2026-11-06:** the high-priority items #33–#41 shipped in [PR #53](https://github.com/training-bricks/training-bricks.github.io/pull/53), with follow-ups in #62–#69. Some acceptance criteria still wait for real hardware; each issue says what is left. The rest of this page is the analysis as of 2026-11-02.
+
 ### High priority (high value, low or medium effort)
 
 | # | Issue | What | Why (evidence) |

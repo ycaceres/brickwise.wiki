@@ -9,7 +9,7 @@ The page has a vertical bar of icons on the left:
 - at the bottom, **Configuration** and **User profile**;
 - between them, contextual buttons: **Run** for treadmill workouts, **Ride** for bike workouts on a smart trainer, and **Debug**.
 
-Run and Ride have the same shape: the chart, a bar with the session buttons, and the controls of their device.
+Run and Ride have the same shape: the chart, a bar with the session buttons, and the controls of their device. The first visit opens on Home; after that, on the last tab used.
 
 - **Home (house):**
   - your Intervals.icu account (name, city, weight, sleep, resting HR, HRV);
@@ -29,7 +29,8 @@ Run and Ride have the same shape: the chart, a bar with the session buttons, and
   - On the workout page you choose the pace within the zone, the base incline, and whether speed (or watts) is adjusted by HR.
 - **Run (runner):**
   - a bar with distance, time, HR and α1;
-  - the buttons ▶ start, ⏭ skip step, ■ finish, download (CSV or TCX) and upload to Intervals.icu;
+  - the buttons ▶ start, ⏭ skip step, ■ finish, download (CSV, FIT or TCX) and upload to Intervals.icu;
+  - the workout intensity, 70–120 % (see [During a session](#during-a-session));
   - incline and pace with their + and − buttons (0.5 % and 0.5 km/h);
   - below, a line with the session status and the chart.
 - **Ride (bike):**
@@ -38,11 +39,14 @@ Run and Ride have the same shape: the chart, a bar with the session buttons, and
   - on a free ride, resistance ± 5 % by hand: the line under the cadence then shows the resistance.
 - **Debug (bug):** only shows when the page is opened with `?debug=true`. It has the device state and the communication log.
 
-**Configuration** picks:
+**Configuration** has:
 - the color palette: System, Light, Dark, Monochrome, Vivid;
-- the language: System (the browser's), English, Spanish or French.
+- the language: System (the browser's), English, Spanish or French;
+- **Voice cues** (off by default): which cues to say, the volume, and a button to try them;
+- **Uploads:** whether the session summary goes into the activity description;
+- **Version:** the commit the page is running, and when it was published (`dev` when run locally).
 
-Both are kept in `localStorage` (`brickwise.theme`, `brickwise.lang`). The palette changes only the app chrome: chart and training zone colors are the same in every palette.
+Palette and language are kept in `localStorage` (`brickwise.theme`, `brickwise.lang`). The palette changes only the app chrome: chart and training zone colors are the same in every palette.
 
 ## Running on the treadmill
 
@@ -50,7 +54,13 @@ Both are kept in `localStorage` (`brickwise.theme`, `brickwise.lang`). The palet
 2. Optional: press the **HRM** pill to connect any standard Bluetooth heart rate monitor. α1 needs a chest strap that sends RR intervals.
 3. Pick the workout in **Home** or the **Training library**. On its page, press ▶ (top right, next to its name) to go to **Run**.
 4. Press **▶ (start)**, then **START on the console**. The workout begins when the belt moves, pauses when it stops for more than 2 s, and resumes when it moves again.
-5. When done, use the **upload to Intervals.icu** icon (needs the API key) or the **download** icon (CSV or TCX). Library workouts are uploaded unpaired.
+5. When done, you can give the session an RPE (1–10) and a Feel (1–5); both are optional. Then use the **upload to Intervals.icu** icon (needs the API key) or the **download** icon (CSV, FIT or TCX).
+   - The upload is a FIT file: one lap per step, RR intervals with a chest strap, and a treadmill sub-sport. RPE and Feel go to the activity, and a session summary to its description, unless it is turned off in Configuration.
+   - Library workouts are uploaded unpaired.
+
+**Steps that need a note:**
+- A run step written with power targets (an athlete whose default target is power) gets a speed: a power zone becomes the pace zone in the same position, and % of FTP the same % of threshold pace. Absolute watts leave the step free.
+- A step whose name says walk or recovery (walk, recover, camin, recup, récup, march) and that is not a ramp starts at 3 km/h when its speed comes from a zone or a percentage. A pace written in the workout is kept. The next walk starts where the last one ended, changes on the console included.
 
 ## Riding on a smart trainer
 
@@ -59,14 +69,29 @@ Bike workouts (Intervals.icu rides and the library's bike types) run on the **Ri
 1. On **Ride**, press the **Trainer** pill → **Connect smart trainer**. Press the **HRM** pill for a strap.
 2. Pick a bike workout in Home or the library (or none, for a free ride) and press **▶ (start)**.
 3. Start pedaling: the session begins above 20 rpm, and pauses after 2 s below that.
-4. In **ERG** the trainer holds each step's watts. A change is spread over 2.5 s, so a big jump does not stall the legs.
+4. In **ERG** the trainer holds each step's watts. A change is spread over 2.5 s, so a big jump does not stall the legs. Steps shorter than 20 s ramp in 1 s, so a short effort is not spent ramping.
    - During a workout, **+ / −** shift the step by 5 W.
    - On a free ride they set the target directly (from 100 W if you are not pedaling yet).
-5. **■** ends the session and releases the trainer. Download or upload as on Run: the TCX is a *Biking* activity with power and cadence on every point.
+5. **■** ends the session and releases the trainer. Download or upload as on Run: the FIT is a virtual ride with power and cadence on every point.
+
+**Speed, distance and calories:** a trainer in ERG reports its flywheel speed, which follows cadence, not power. Brickwise shows instead the speed the watts would hold on a flat road, without wind, for your Intervals.icu weight (75 kg without one). Distance comes from that speed, and calories are the kJ of work, about the same number in kcal.
 
 With **Adjust watts by HR** on the workout page, the watts follow HR: see [HR control and DFA α1](HR-control-and-DFA-alpha1#watts-by-hr-hr-controlled-erg).
 
 On iPhone or iPad, Web Bluetooth needs a browser like Bluefy.
+
+## During a session
+
+- **Intensity:** the session bar scales the whole workout from 70 to 120 %. It shows on the chart and in the CSV. Cool-downs never go above 100 %.
+- **Voice cues** (Configuration, off by default), in the interface language:
+  - the next step 10 s before it, with its pace said in words;
+  - a 3-2-1 countdown instead of the beeps;
+  - HR control changes and the α1 guard;
+  - pause, resume and end;
+  - connection lost and back.
+- **Reconnection:** after a Bluetooth drop, the treadmill, the trainer and the strap are retried with growing waits for as long as the session needs them. After 30 s without success the session bar shows **Reconnect the treadmill**, **Reconnect the trainer** or **Reconnect the strap**: tap it to choose the device again. The target is sent again only once the belt or the pedals move. A device that was really turned off, or a computer whose Bluetooth was off, usually needs the button (2026-11-06).
+- **After a reload or a closed tab:** the session is saved in the browser as it goes. On the next visit, a card offers to **Continue** it, paused, after connecting the device again, or to end it there and still export or upload it.
+- **Zone check:** when the VT1 that α1 estimates disagrees with your HR zones, a card on Home and in Profile says so, with a link to the Intervals.icu settings. It only warns; HR control does not change.
 
 ## Simulators
 

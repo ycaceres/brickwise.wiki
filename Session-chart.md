@@ -18,4 +18,4 @@ A single area in the style of [Auuki](https://github.com/dvmarinoff/Auuki), on t
 - **Zone colors:** Z1 gray, Z2 blue, Z3 green, Z4 yellow, Z5 orange, Z6 red, Z7 violet.
 - **Dashed lines** mark the plan: each step's HR cap (or goal) and the planned incline.
 - **The α1 ribbon** under the chart colors each moment by DFA α1 (see [HR control and DFA α1](HR-control-and-DFA-alpha1)).
-- **Download** (the icon next to ■): second-by-second CSV or TCX, enabled when the session ends.
+- **Download** (the icon next to ■): second-by-second CSV, FIT or TCX, enabled when the session ends.

@@ -2,7 +2,7 @@
 
 ## Threshold test (α1)
 
-The featured **Threshold test (α1)** finds your aerobic (VT1) and anaerobic (VT2) thresholds from DFA α1, without going to exhaustion. It needs a chest strap that sends RR intervals. It runs on the treadmill; a bike version is [#40](https://github.com/training-bricks/training-bricks.github.io/issues/40).
+The featured **Threshold test (α1)** finds your aerobic (VT1) and anaerobic (VT2) thresholds from DFA α1, without going to exhaustion. It needs a chest strap that sends RR intervals. There is a treadmill version and a bike version.
 
 1. An 8′ warm-up jog.
 2. **Ramp:** an easy jog at 75 % of threshold pace while the incline rises 1 % per minute up to 10 %. Then the speed rises by 3 % of threshold every minute. A ramp by incline is gentler than one by speed, and its steps are finer.
@@ -16,9 +16,11 @@ The featured **Threshold test (α1)** finds your aerobic (VT1) and anaerobic (VT
 - Speed with incline is turned into flat-equivalent speed with the ACSM running equation, v · (1 + 4.5 · grade).
 - If α1 did not quite reach 0.5, VT2 is extrapolated (up to 0.1) and marked with *.
 
+**On the bike** (*Threshold test on the bike (α1)*, on a smart trainer in ERG): after the warm-up the watts rise 5 % of FTP per minute from 50 % (about 10 W per minute with an FTP of 200 W). It ends by itself the same way as on the treadmill: α1 below 0.45 for 20 s, near max HR, or with ■. VT1 and VT2 come out in watts and bpm, from the same α1 = f(HR) line.
+
 Results are kept in **Profile › Threshold tests**: the last 20, in this browser.
 - A button there uses the latest VT2 as LTHR and threshold pace for the profile.
-- With Intervals.icu connected, also update its running settings, or **Refresh** brings its values back.
+- This only changes the Brickwise profile. With Intervals.icu connected, also update its settings there, or **Refresh** brings its values back.
 - Repeat the test every 4–6 weeks, rested and at the same time of day, to compare.
 
 ## Aerobic runs and rides: decoupling and VT1 ([#4](https://github.com/training-bricks/training-bricks.github.io/issues/4))
