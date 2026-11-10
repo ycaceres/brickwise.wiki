@@ -86,7 +86,7 @@ On iPhone or iPad, Web Bluetooth needs a browser like Bluefy.
 - **Voice cues** (Configuration, off by default), in the interface language:
   - the next step 10 s before it, with its pace said in words;
   - a 3-2-1 countdown instead of the beeps;
-  - HR control changes and the α1 guard;
+  - HR control changes and the α1 guard, and when HR has taken all it may from a step;
   - pause, resume and end;
   - connection lost and back.
 - **Reconnection:** after a Bluetooth drop, the treadmill, the trainer and the strap are retried with growing waits for as long as the session needs them. After 30 s without success the session bar shows **Reconnect the treadmill**, **Reconnect the trainer** or **Reconnect the strap**: tap it to choose the device again. The target is sent again only once the belt or the pedals move. A device that was really turned off, or a computer whose Bluetooth was off, usually needs the button (2026-11-06).

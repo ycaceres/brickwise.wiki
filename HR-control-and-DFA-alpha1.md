@@ -60,7 +60,10 @@ The steps table and the chart show the HR range of the converted steps.
 - **Steps with a pace target:**
   - the HR cap is that of the HR zone in the same position (pace Z2 → HR Z2);
   - if HR is heading above that cap, speed drops, up to 2 km/h in total;
-  - once HR is 5 bpm below the cap and no longer rising, the removed speed returns, 0.2 km/h at a time.
+  - once HR is 5 bpm below the cap and no longer rising, the removed speed returns, 0.2 km/h at a time;
+  - steps shorter than 2 min (1 min reps, strides) have no cap: HR is still answering the step before, and the cap would only act in their last seconds;
+  - in a recovery (a Z1 step), speed does not drop while HR is still coming down (more than 3 bpm/min), for HR or α1: in 2 min it rarely gets under the top of Z1. Once HR levels off above it, speed drops;
+  - what the cap took stays in that step: the next step with a pace of its own starts from its plan (see [Where a step starts](#where-a-step-starts)).
 - **Steps with an HR target:**
   - the starting speed comes from the matching pace zone;
   - then speed moves to keep HR in the **middle** of the range (±3 bpm), not at its top, between +1.5 km/h and −2 km/h;
@@ -74,18 +77,20 @@ The steps table and the chart show the HR range of the converted steps.
   - with HR above Z1 it also **drops 0.2 km/h**, at most every 90 s, because the 2-minute α1 window needs that long to show a change;
   - it turns off only once the median α1 of a minute is above 0.80;
   - α1 is only trusted after the first 2 minutes and with a clean signal. Early in exercise and at easy effort it is not in steady state and reads low, which is why it does not slow down a warm-up or HR in Z1.
+- **At the limit:** when a step has already come down 2 km/h (40 W on a ride) and HR still asks for less, a note under the controls says so until HR stops asking, and the voice says it once per step. Slow down on the console (or lower the intensity on a ride) if you need to.
 - **Warm-up ramps end early** when the next step is aerobic (Z1–Z2): once HR has been at or above the top of Z1 for 5 s, the warm-up is over. Before harder steps the whole warm-up is kept.
 
 ## Where a step starts
 
-- **The zone's last pace** (under HR control): a step starts at the speed, or watts, that the last step ending in its start zone ended at, up or down. For example:
+- **The zone's last pace** (under HR control): a step with an HR target, a ramp, or the cool-down starts at the speed, or watts, that the last step ending in its start zone ended at, up or down. For example:
   - a Z2 step after a warm-up ramp Z1→Z2 starts where the ramp ended;
   - the first Z4 interval starts from its plan, and the next one where the first ended;
   - each Z2 recovery starts where the last Z2 step ended;
   - a cool-down ramp Z2→Z1 starts where the last Z2 step ended.
   
   That pace is a new base for the step, so HR keeps its whole range from there, and an HR cap does not give back the difference. With the α1 guard on, a Z1–Z2 step does not start above its plan. Without HR control, or in a zone not run yet, the step starts from its plan.
-- **Cool-down** (marked as such in the workout): it never starts faster than the step before ended.
+- **A step with a flat pace of its own** (intervals and recoveries written with a pace) starts from its plan every time. What its HR cap took stays in that step, and returns there once HR comes down. On 2026-11-10, carrying it over took six 1 min reps at 10 km/h down to 8, and the rests between them from 7 to 4.2.
+- **Cool-down** (marked as such in the workout): it starts where the last step in its start zone ended, for example the warm-up or the last Z2 step, even when a slower rest came just before it (2026-11-10). With no such step, or without HR control, it never starts faster than the step before ended. It never starts above its plan.
 - **Repetitions:** an HR-target step identical to an earlier one starts where that one ended.
 - **Walks** start where the last walk ended (see the [User guide](User-guide#running-on-the-treadmill)).
 - **Changes on the console** become part of the step: the next HR move, and the next step, start from the speed set on the console, not from the plan. A command that the console does not show yet is not taken for a change.
