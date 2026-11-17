@@ -25,7 +25,8 @@ Static ES modules, no build step and no dependencies. `npm test` runs the hardwa
 | `src/ui/workout.js` | Workout page: options, steps table, totals and preview |
 | `src/ui/run.js` | Run tab: pace and incline with their + and − buttons, the treadmill's notes, pausing the belt when the page closes |
 | `src/ui/ride.js` | Ride tab: power, cadence, ERG ± 5 W and resistance on a free ride, the trainer's notes |
-| `src/ui/session-screen.js` | What Run and Ride share: the plan on the session's time line, the chart update, the `<bw-session-bar>` values (distance, time, HR, α1) and buttons, export (CSV, TCX) and upload |
+| `src/ui/session-screen.js` | What Run and Ride share: the plan on the session's time line, the chart update, the `<bw-session-bar>` values (distance, time, HR, α1) and buttons (▶ / ⏸, ■ with its confirmation), export (CSV, TCX) and upload |
+| `src/ui/confirm.js` | An in-app confirmation (a modal `<dialog>`), not the browser's `confirm()`: ■ and ▶ over an unsaved session |
 | `src/ui/debug.js` | Debug tab: communication log and device state |
 | `src/ui/version.js`, `version.js` | Configuration's Version card. `version.js` says `dev`; the deploy workflow writes the commit and time into the published copy |
 | `src/ui/voice.js` | Voice cues: says the session's cues with the voice settings, and the voice part of Configuration |

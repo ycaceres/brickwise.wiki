@@ -29,7 +29,7 @@ Run and Ride have the same shape: the chart, a bar with the session buttons, and
   - On the workout page you choose the pace within the zone, the base incline, and whether speed (or watts) is adjusted by HR.
 - **Run (runner):**
   - a bar with distance, time, HR and α1;
-  - the buttons ▶ start, ⏭ skip step, ■ finish, download (CSV, FIT or TCX) and upload to Intervals.icu;
+  - the buttons ▶ start (⏸ pause while the session runs), ⏭ skip step, ■ finish, download (CSV, FIT or TCX) and upload to Intervals.icu;
   - the workout intensity, 70–120 % (see [During a session](#during-a-session));
   - incline and pace with their + and − buttons (0.5 % and 0.5 km/h);
   - below, a line with the session status and the chart.
@@ -53,7 +53,7 @@ Palette and language are kept in `localStorage` (`brickwise.theme`, `brickwise.l
 1. Turn on the treadmill and attach the safety key. On the **Run** tab, press the **Treadmill** pill at the top and choose **Connect treadmill**. A NordicTrack shows up as `I_TL…`, and activation takes ~10 s.
 2. Optional: press the **HRM** pill to connect any standard Bluetooth heart rate monitor. α1 needs a chest strap that sends RR intervals.
 3. Pick the workout in **Home** or the **Training library**. On its page, press ▶ (top right, next to its name) to go to **Run**.
-4. Press **▶ (start)**, then **START on the console**. The workout begins when the belt moves, pauses when it stops for more than 2 s, and resumes when it moves again.
+4. Press **▶ (start)**, then **START on the console**. The workout begins when the belt moves, pauses when it stops for more than 2 s, and resumes when it moves again. **⏸** slows the belt down and pauses it; START on the console resumes.
 5. When done, you can give the session an RPE (1–10) and a Feel (1–5); both are optional. Then use the **upload to Intervals.icu** icon (needs the API key) or the **download** icon (CSV, FIT or TCX).
    - The upload is a FIT file: one lap per step, RR intervals with a chest strap, and a treadmill sub-sport. RPE and Feel go to the activity, and a session summary to its description, unless it is turned off in Configuration.
    - Library workouts are uploaded unpaired.
@@ -72,7 +72,7 @@ Bike workouts (Intervals.icu rides and the library's bike types) run on the **Ri
 4. In **ERG** the trainer holds each step's watts. A change is spread over 2.5 s, so a big jump does not stall the legs. Steps shorter than 20 s ramp in 1 s, so a short effort is not spent ramping.
    - During a workout, **+ / −** shift the step by 5 W.
    - On a free ride they set the target directly (from 100 W if you are not pedaling yet).
-5. **■** ends the session and releases the trainer. Download or upload as on Run: the FIT is a virtual ride with power and cadence on every point.
+5. **⏸** releases the trainer and holds the session, even while you pedal; ▶, or stopping and pedaling again, resumes it with the step's watts. **■** pauses and asks before ending the session and releasing the trainer. Download or upload as on Run: the FIT is a virtual ride with power and cadence on every point.
 
 **Speed, distance and calories:** a trainer in ERG reports its flywheel speed, which follows cadence, not power. Brickwise shows instead the speed the watts would hold on a flat road, without wind, for your Intervals.icu weight (75 kg without one). Distance comes from that speed, and calories are the kJ of work, about the same number in kcal.
 
@@ -89,6 +89,10 @@ On iPhone or iPad, Web Bluetooth needs a browser like Bluefy.
   - HR control changes and the α1 guard, and when HR has taken all it may from a step;
   - pause, resume and end;
   - connection lost and back.
+- **Pause and finish:**
+  - ⏸ pauses the session by hand: on a treadmill the belt slows down 0.5 km/h every 2 s and pauses, and the session stays paused until START on the console; on a trainer the load is released, and ▶ resumes;
+  - ■ pauses first and asks: **End** cannot be undone (the session can be downloaded or uploaded, not continued), while **Keep it paused** leaves it as ⏸ would;
+  - ▶ after a finished session that was not uploaded or downloaded asks before discarding it.
 - **Reconnection:** after a Bluetooth drop, the treadmill, the trainer and the strap are retried with growing waits for as long as the session needs them. After 30 s without success the session bar shows **Reconnect the treadmill**, **Reconnect the trainer** or **Reconnect the strap**: tap it to choose the device again. The target is sent again only once the belt or the pedals move. A device that was really turned off, or a computer whose Bluetooth was off, usually needs the button (2026-11-06).
 - **After a reload or a closed tab:** the session is saved in the browser as it goes. On the next visit, a card offers to **Continue** it, paused, after connecting the device again, or to end it there and still export or upload it.
 - **Zone check:** when the VT1 that α1 estimates disagrees with your HR zones, a card on Home and in Profile says so, with a link to the Intervals.icu settings. It only warns; HR control does not change.
